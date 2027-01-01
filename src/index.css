@@ -782,8 +782,8 @@ button:disabled {
   --color-brand-background: #090908;
 }
 
-.themed-page header,
-.themed-page [class~="bg-white"] {
+:root[data-theme="dark"] .themed-page header,
+:root[data-theme="dark"] .themed-page [class~="bg-white"] {
   background-color: #11100E;
 }
 
@@ -817,34 +817,34 @@ button:disabled {
   color: #D7B56D;
 }
 
-.themed-page [class~="bg-brand-primary"] {
+:root[data-theme="dark"] .themed-page [class~="bg-brand-primary"] {
   background-color: #D7B56D;
   color: #090908;
 }
 
-.themed-page button.bg-brand-primary,
-.themed-page a.bg-brand-primary {
+:root[data-theme="dark"] .themed-page button.bg-brand-primary,
+:root[data-theme="dark"] .themed-page a.bg-brand-primary {
   border-color: #D7B56D;
   background-color: #D7B56D;
   color: #090908;
   transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
 }
 
-.themed-page button.bg-brand-primary:hover,
-.themed-page a.bg-brand-primary:hover {
+:root[data-theme="dark"] .themed-page button.bg-brand-primary:hover,
+:root[data-theme="dark"] .themed-page a.bg-brand-primary:hover {
   transform: translateY(-1px);
   filter: brightness(1.08);
   box-shadow: 0 10px 24px rgba(215, 181, 109, 0.12);
 }
 
-.themed-page [class~="bg-[#EEF3F8]"],
-.themed-page [class~="bg-[#EAF0F6]"],
-.themed-page [class~="bg-[#F3F7FA]"],
-.themed-page [class~="bg-[#F6F9FC]"],
-.themed-page [class~="bg-[#FAFBFC]"],
-.themed-page [class~="bg-[#F7F8FA]"],
-.themed-page [class~="bg-slate-50"],
-.themed-page [class~="bg-slate-100"] {
+:root[data-theme="dark"] .themed-page [class~="bg-[#EEF3F8]"],
+:root[data-theme="dark"] .themed-page [class~="bg-[#EAF0F6]"],
+:root[data-theme="dark"] .themed-page [class~="bg-[#F3F7FA]"],
+:root[data-theme="dark"] .themed-page [class~="bg-[#F6F9FC]"],
+:root[data-theme="dark"] .themed-page [class~="bg-[#FAFBFC]"],
+:root[data-theme="dark"] .themed-page [class~="bg-[#F7F8FA]"],
+:root[data-theme="dark"] .themed-page [class~="bg-slate-50"],
+:root[data-theme="dark"] .themed-page [class~="bg-slate-100"] {
   background-color: #191611;
 }
 
@@ -902,42 +902,42 @@ button:disabled {
   background-color: rgba(215, 181, 109, 0.1);
 }
 
-.themed-page [class~="bg-emerald-50"] {
+:root[data-theme="dark"] .themed-page [class~="bg-emerald-50"] {
   background-color: #172019;
 }
 
-.themed-page [class~="text-emerald-700"],
-.themed-page [class~="text-emerald-800"],
-.themed-page [class~="text-emerald-900"] {
+:root[data-theme="dark"] .themed-page [class~="text-emerald-700"],
+:root[data-theme="dark"] .themed-page [class~="text-emerald-800"],
+:root[data-theme="dark"] .themed-page [class~="text-emerald-900"] {
   color: #6EE7B7;
 }
 
-.themed-page [class~="bg-amber-50"] {
+:root[data-theme="dark"] .themed-page [class~="bg-amber-50"] {
   background-color: #211A0D;
 }
 
-.themed-page [class~="text-amber-700"] {
+:root[data-theme="dark"] .themed-page [class~="text-amber-700"] {
   color: #FCD58A;
 }
 
-.themed-page [class~="bg-red-50"],
-.themed-page [class~="bg-red-100"] {
+:root[data-theme="dark"] .themed-page [class~="bg-red-50"],
+:root[data-theme="dark"] .themed-page [class~="bg-red-100"] {
   background-color: #241315;
 }
 
-.themed-page [class~="text-red-600"],
-.themed-page [class~="text-red-700"],
-.themed-page [class~="text-red-800"] {
+:root[data-theme="dark"] .themed-page [class~="text-red-600"],
+:root[data-theme="dark"] .themed-page [class~="text-red-700"],
+:root[data-theme="dark"] .themed-page [class~="text-red-800"] {
   color: #FDA4AF;
 }
 
-.themed-page [class~="bg-blue-50"] {
-  background-color: #162D46;
+:root[data-theme="dark"] .themed-page [class~="bg-blue-50"] {
+  background-color: #211A0D;
 }
 
-.themed-page [class~="text-blue-700"],
-.themed-page [class~="text-blue-800"] {
-  color: #93C5FD;
+:root[data-theme="dark"] .themed-page [class~="text-blue-700"],
+:root[data-theme="dark"] .themed-page [class~="text-blue-800"] {
+  color: #FCD58A;
 }
 
 .themed-page [class~="bg-[#FFF9F5]"],
@@ -957,7 +957,7 @@ button:disabled {
   color: #FCD58A;
 }
 
-.themed-page [class~="bg-slate-100"] {
+:root[data-theme="dark"] .themed-page [class~="bg-slate-100"] {
   background-color: #191611;
 }
 
@@ -970,12 +970,12 @@ button:disabled {
   border-color: rgba(255, 255, 255, 0.1);
 }
 
-.upload-page [class~="border-dashed"] {
+:root[data-theme="dark"] .upload-page [class~="border-dashed"] {
   border-color: rgba(215, 181, 109, 0.35);
   background-color: #11100E;
 }
 
-.upload-page [class~="border-dashed"]:hover {
+:root[data-theme="dark"] .upload-page [class~="border-dashed"]:hover {
   border-color: rgba(215, 181, 109, 0.65);
 }
 
