@@ -14,14 +14,14 @@ const currency = (amount) =>
 export function TransactionsPage() {
   return (
     <div className="dashboard-page min-h-screen bg-brand-background">
-      <header className="sticky top-0 z-30 flex h-[68px] items-center border-b border-brand-border bg-white px-4 sm:px-6 lg:px-8">
-        <Link to="/dashboard" className="flex items-center gap-2 text-[11px] font-semibold text-brand-secondary hover:text-brand-primary">
-          <ArrowLeft size={15} /> Dashboard
+      <header className="sticky top-0 z-30 flex h-[68px] items-center justify-between border-b border-brand-border bg-white px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="flex items-center gap-2 text-[13px] font-bold text-brand-text">
+          <span className="grid h-8 w-8 place-items-center rounded-brand-sm bg-brand-primary text-white"><ShieldCheck size={17} /></span>
+          <span>MandateShield</span>
         </Link>
-        <div className="ml-auto flex items-center gap-2.5">
-          <div className="grid h-8 w-8 place-items-center rounded-brand-sm bg-brand-primary text-white"><ShieldCheck size={17} /></div>
-          <span className="text-[13px] font-bold text-brand-text">MandateShield</span>
-        </div>
+        <Link to="/dashboard" className="flex items-center gap-2 text-[12px] font-semibold text-brand-secondary hover:text-brand-primary">
+          <ArrowLeft size={16} /> <span className="hidden sm:inline">Back to dashboard</span><span className="sm:hidden">Dashboard</span>
+        </Link>
       </header>
 
       <main className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
