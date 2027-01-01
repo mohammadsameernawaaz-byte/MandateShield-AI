@@ -95,14 +95,16 @@ export function UploadPage() {
     <div className="themed-page upload-page min-h-screen bg-brand-background">
       <header className="border-b border-brand-border bg-white">
         <div className="mx-auto flex h-[68px] max-w-[1160px] items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/dashboard" className="flex items-center gap-2 text-[12px] font-semibold text-brand-secondary hover:text-brand-primary">
-            <ArrowLeft size={16} /> <span className="hidden sm:inline">Back to dashboard</span><span className="sm:hidden">Dashboard</span>
-          </Link>
           <Link to="/" className="flex items-center gap-2 text-[13px] font-bold text-brand-text">
             <span className="grid h-8 w-8 place-items-center rounded-brand-sm bg-brand-primary text-white"><ShieldCheck size={17} /></span>
             <span>MandateShield</span>
           </Link>
-          <span className="w-[110px] text-right text-[10px] font-semibold text-brand-secondary">Upload demo</span>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <Link to="/dashboard" className="flex items-center gap-2 text-[12px] font-semibold text-brand-secondary hover:text-brand-primary">
+              <ArrowLeft size={16} /> <span className="hidden sm:inline">Back to dashboard</span><span className="sm:hidden">Dashboard</span>
+            </Link>
+            <span className="hidden w-[110px] text-right text-[10px] font-semibold text-brand-secondary sm:block">Upload demo</span>
+          </div>
         </div>
       </header>
 
