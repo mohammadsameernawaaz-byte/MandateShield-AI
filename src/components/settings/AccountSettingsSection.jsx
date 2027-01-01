@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import {
   Camera,
   CheckCircle2,
-  KeyRound,
   Pencil,
   Trash2,
   UserRound,
@@ -35,7 +34,7 @@ function displayValue(value) {
   return value?.trim() || 'Not provided'
 }
 
-export function AccountSettingsSection({ accountInfo, onNavigateToSecurity, onSaveProfile, profile }) {
+export function AccountSettingsSection({ accountInfo, onSaveProfile, profile }) {
   const [isEditing, setIsEditing] = useState(false)
   const [draft, setDraft] = useState(() => blankProfile(profile))
   const [errors, setErrors] = useState({})
@@ -330,13 +329,6 @@ export function AccountSettingsSection({ accountInfo, onNavigateToSecurity, onSa
           <p className="mt-4 border-t border-brand-border pt-3 text-[9px] leading-4 text-brand-secondary">
             Demo metadata only. No real account identifier or creation date is available.
           </p>
-          <div className="mt-4 border-t border-brand-border pt-3">
-            <Button type="button" variant="secondary" size="sm" onClick={onNavigateToSecurity}>
-              <KeyRound size={13} aria-hidden="true" />
-              Change password
-            </Button>
-            <p className="mt-2 text-[9px] leading-4 text-brand-secondary">Opens Security settings. Password changes are not connected in this demo.</p>
-          </div>
         </Card>
       </div>
 

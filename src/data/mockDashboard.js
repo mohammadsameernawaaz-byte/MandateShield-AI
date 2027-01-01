@@ -2,17 +2,18 @@ export const recurringItems = [
   { id: 'netflix', name: 'Netflix', amount: 299, kind: 'subscription', category: 'Entertainment', cadence: 'Monthly', nextDate: '2026-07-02' },
   { id: 'spotify', name: 'Spotify', amount: 119, kind: 'subscription', category: 'Entertainment', cadence: 'Monthly', nextDate: '2026-07-04' },
   { id: 'prime', name: 'Amazon Prime', amount: 299, kind: 'subscription', category: 'Shopping', cadence: 'Monthly', nextDate: '2026-07-08' },
+  { id: 'adobe-creative-cloud', name: 'Adobe Creative Cloud', amount: 3996, kind: 'subscription', category: 'Software', cadence: 'Monthly', nextDate: '2026-07-28' },
   { id: 'insurance', name: 'HDFC Life Insurance', amount: 1500, kind: 'insurance', category: 'Insurance', cadence: 'Monthly', nextDate: '2026-07-11' },
   { id: 'home-loan', name: 'Home loan EMI', amount: 12000, kind: 'loan', category: 'Housing', cadence: 'Monthly', nextDate: '2026-07-05' },
 ]
 
 export const monthlySpending = [
   { month: 'Jan', amount: 12890 },
-  { month: 'Feb', amount: 13140 },
-  { month: 'Mar', amount: 13620 },
-  { month: 'Apr', amount: 13980 },
-  { month: 'May', amount: 13710 },
-  { month: 'Jun', amount: 14217 },
+  { month: 'Feb', amount: 16637 },
+  { month: 'Mar', amount: 17117 },
+  { month: 'Apr', amount: 17477 },
+  { month: 'May', amount: 17706 },
+  { month: 'Jun', amount: 18213 },
 ]
 
 export const recentTransactions = [
@@ -61,13 +62,15 @@ export const paymentHistory = [
   { date: '2026-07-05', itemId: 'home-loan' },
   { date: '2026-07-08', itemId: 'prime' },
   { date: '2026-07-11', itemId: 'insurance' },
+  { date: '2026-07-28', itemId: 'adobe-creative-cloud' },
 ]
 
 const categoryColors = {
-  Entertainment: '#142D4E',
+  Entertainment: '#D7B56D',
   Shopping: '#10B981',
-  Insurance: '#7C91AB',
-  Housing: '#D5A653',
+  Software: '#B98E4C',
+  Insurance: '#9E978A',
+  Housing: '#B98E4C',
 }
 
 export const subscriptionCategories = Object.entries(

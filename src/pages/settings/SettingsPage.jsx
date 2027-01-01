@@ -9,12 +9,8 @@ import { PrivacyDataSettingsSection } from '../../components/settings/PrivacyDat
 import { SettingsLayout } from '../../components/settings/SettingsLayout'
 import { SettingsDialog } from '../../components/settings/SettingsDialog'
 import { SettingsNotice } from '../../components/settings/SettingsNotice'
-import { NotificationsSettingsSection } from '../../components/settings/NotificationsSettingsSection'
-import { ProtectionPreferencesSection } from '../../components/settings/ProtectionPreferencesSection'
-import { SecuritySettingsSection } from '../../components/settings/SecuritySettingsSection'
 import { copyDefaultUserSettings, mockAccountInformation } from '../../data/mockSettings'
 import { mockFinancialStatements } from '../../data/mockFinancialStatements'
-import { useAppPreferences } from '../../contexts/useAppPreferences'
 import {
   clearLocalUserData,
   clearMockSession,
@@ -26,9 +22,6 @@ import {
 
 const settingsSectionIds = [
   'account',
-  'security',
-  'notifications',
-  'protection-preferences',
   'financial-data',
   'privacy-data',
   'app-preferences',
@@ -37,7 +30,6 @@ const settingsSectionIds = [
 
 export function SettingsPage() {
   const navigate = useNavigate()
-  const { resetPreferences: resetAppPreferences } = useAppPreferences()
   const [initialState] = useState(() => {
     try {
       const saved = loadUserSettings()
@@ -142,7 +134,6 @@ export function SettingsPage() {
 
   const clearSavedData = () => {
     try {
-      resetAppPreferences()
       clearLocalUserData()
       setSettings(copyDefaultUserSettings())
       setNotice({ type: 'success', text: 'Saved preferences and the mock session were removed from this browser.' })
@@ -183,7 +174,11 @@ export function SettingsPage() {
       <div className="mb-6">
         <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400">Account workspace</div>
         <h1 className="mt-1.5 text-[25px] font-bold tracking-[-0.03em] text-brand-text sm:text-[29px]">Settings</h1>
-        <p className="mt-1.5 text-[12px] text-brand-secondary">Manage your account, security and financial protection.</p>
+        <p className="mt-1.5 text-[12px] text-brand-secondary">Manage local demo profile details, sample records, and the dashboard chart range.</p>
+      </div>
+
+      <div className="mb-5 rounded-brand-sm border border-amber-200 bg-amber-50 px-4 py-3 text-[10px] leading-5 text-amber-900">
+        This prototype does not provide real authentication, notification delivery, or automated financial protection.
       </div>
 
       <Card className="mb-5 p-4 sm:p-5">
@@ -195,20 +190,16 @@ export function SettingsPage() {
             <div className="truncate text-[12px] font-bold text-brand-text">{settings.profile.fullName || 'Your name'}</div>
             <div className="mt-1 truncate text-[10px] text-brand-secondary">{settings.profile.email || 'Your email'}</div>
           </div>
-          <Badge variant="neutral" className="ml-auto shrink-0">Personal account</Badge>
+          <Badge variant="neutral" className="ml-auto shrink-0">Local demo profile</Badge>
         </div>
       </Card>
 
       <AccountSettingsSection
         accountInfo={mockAccountInformation}
-        onNavigateToSecurity={() => selectSection('security')}
         onSaveProfile={saveAccountProfile}
         profile={settings.profile}
       />
 
-      <SecuritySettingsSection onSignOut={signOut} />
-      <NotificationsSettingsSection />
-      <ProtectionPreferencesSection />
       <FinancialDataSettingsSection statements={statements} setStatements={setStatements} />
       <PrivacyDataSettingsSection
         accountPreferences={settings.account}
@@ -228,7 +219,7 @@ export function SettingsPage() {
         <SettingsNotice type={notice.type} className="mb-5 text-[11px]">{notice.text}</SettingsNotice>
       )}
 
-      <HelpSupportSettingsSection profile={settings.profile} />
+      <HelpSupportSettingsSection />
 
       {logoutConfirmationOpen && (
         <SettingsDialog

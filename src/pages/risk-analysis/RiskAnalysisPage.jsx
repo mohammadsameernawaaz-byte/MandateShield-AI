@@ -175,7 +175,7 @@ function RiskAnalysisPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-background">
+    <div className="themed-page risk-page min-h-screen bg-brand-background">
       <header className="border-b border-brand-border bg-white">
         <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/dashboard" className="flex items-center gap-2 text-[11px] font-semibold text-brand-secondary hover:text-brand-primary"><ArrowLeft size={15} /> Dashboard</Link>
@@ -187,15 +187,15 @@ function RiskAnalysisPage() {
       <main className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400">Statement monitoring</div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400">Historical sample signals</div>
             <h1 className="mt-1.5 text-[25px] font-bold tracking-[-0.03em] text-brand-text sm:text-[29px]">Risk analysis</h1>
-            <p className="mt-1.5 max-w-2xl text-[12px] leading-5 text-brand-secondary">Review the transactions and recurring patterns that may need a closer look. Each score is a review-priority signal, not a fraud probability.</p>
+            <p className="mt-1.5 max-w-2xl text-[12px] leading-5 text-brand-secondary">Explore illustrative transaction patterns. Scores are sample review-priority signals, not live findings or fraud probabilities.</p>
           </div>
-          <Link to="/upload" className="inline-flex h-9 items-center gap-2 rounded-brand-sm border border-brand-border bg-white px-3 text-[10px] font-bold text-brand-primary hover:bg-slate-50"><FileSearch size={14} /> Analyse a statement</Link>
+          <Link to="/upload" className="inline-flex h-9 items-center gap-2 rounded-brand-sm border border-brand-border bg-white px-3 text-[10px] font-bold text-brand-primary hover:bg-slate-50"><FileSearch size={14} /> Try upload demo</Link>
         </div>
 
         <section className="mt-6 grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,.8fr)]">
-          <div className="relative overflow-hidden rounded-brand-md bg-brand-primary p-5 text-white sm:p-6">
+          <div className="theme-summary-panel relative overflow-hidden rounded-brand-md p-5 sm:p-6">
             <div className="absolute -right-10 -top-14 h-52 w-52 rounded-full border border-white/10" />
             <div className="absolute -right-2 -top-6 h-36 w-36 rounded-full border border-white/10" />
             <div className="relative flex flex-wrap items-start justify-between gap-4">

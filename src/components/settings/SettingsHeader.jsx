@@ -16,14 +16,14 @@ export function SettingsHeader({ initials, isMenuOpen, onMenuToggle, profileName
         </button>
         <div className="flex items-center gap-2 text-[12px] font-semibold text-brand-secondary">
           <ShieldCheck size={15} className="text-brand-primary" aria-hidden="true" />
-          <span>Account workspace</span>
+          <span>Demo workspace</span>
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5" role="group" aria-label={`Signed in as ${profileName}`}>
+      <div className="flex items-center gap-2.5" role="group" aria-label={`Demo profile ${profileName}`}>
         <div className="hidden text-right sm:block">
           <div className="text-[11px] font-semibold text-brand-text">{profileName}</div>
-          <div className="mt-0.5 text-[9px] text-brand-secondary">Personal account</div>
+          <div className="mt-0.5 text-[9px] text-brand-secondary">Local demo profile</div>
         </div>
         <div className="grid h-9 w-9 place-items-center rounded-full bg-[#EAF0F6] text-[11px] font-bold text-brand-primary">
           {initials || 'MS'}

@@ -1,8 +1,8 @@
 import { copyDefaultUserSettings } from '../data/mockSettings'
-import { clearAppPreferences } from './appPreferences'
 
 const SETTINGS_KEY = 'mandateshield.user-settings.v1'
 const SESSION_KEY = 'mandateshield.mock-session.v1'
+const LEGACY_APP_PREFERENCES_KEY = 'mandateshield.app-preferences.v1'
 
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -27,7 +27,6 @@ export function loadUserSettings() {
   return {
     profile: { ...defaults.profile, ...(isRecord(stored.profile) ? stored.profile : {}) },
     account: { ...defaults.account, ...(isRecord(stored.account) ? stored.account : {}) },
-    notifications: { ...defaults.notifications, ...(isRecord(stored.notifications) ? stored.notifications : {}) },
   }
 }
 
@@ -42,9 +41,9 @@ export function saveUserProfile(profile) {
 
 export function clearLocalUserData() {
   window.localStorage.removeItem(SETTINGS_KEY)
+  window.localStorage.removeItem(LEGACY_APP_PREFERENCES_KEY)
   window.localStorage.removeItem(SESSION_KEY)
   window.sessionStorage.removeItem(SESSION_KEY)
-  clearAppPreferences()
 }
 
 export function saveMockSession(session, remember) {

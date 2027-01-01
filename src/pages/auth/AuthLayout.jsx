@@ -1,27 +1,27 @@
 import { Link } from 'react-router-dom'
-import { LockKeyhole, ShieldCheck } from 'lucide-react'
+import { FileText, ShieldCheck } from 'lucide-react'
 
 export function AuthLayout({ children, title, subtitle }) {
   return (
-    <div className="grid min-h-screen bg-brand-background lg:grid-cols-[minmax(0,0.82fr)_minmax(520px,1.18fr)]">
-      <aside className="relative hidden overflow-hidden bg-brand-primary text-white lg:flex lg:flex-col lg:justify-between">
+    <div className="auth-page grid min-h-screen bg-brand-background lg:grid-cols-[minmax(0,0.82fr)_minmax(520px,1.18fr)]">
+      <aside className="auth-aside relative hidden overflow-hidden text-white lg:flex lg:flex-col lg:justify-between">
         <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
         <div className="relative px-12 pt-10">
           <Link to="/" className="flex items-center gap-2.5">
-            <div className="grid h-9 w-9 place-items-center rounded-brand-sm bg-white text-brand-primary"><ShieldCheck size={20} /></div>
+            <div className="auth-logo grid h-9 w-9 place-items-center rounded-brand-sm"><ShieldCheck size={20} /></div>
             <div>
               <div className="text-[15px] font-bold leading-4">MandateShield</div>
-              <div className="mt-0.5 text-[9px] font-bold tracking-[0.12em] text-slate-300">STATEMENT ANALYSIS</div>
+              <div className="mt-0.5 text-[9px] font-bold tracking-[0.12em] text-slate-300">SAMPLE DATA DEMO</div>
             </div>
           </Link>
         </div>
         <div className="relative px-12 pb-16">
-          <div className="grid h-12 w-12 place-items-center rounded-brand-md border border-white/15 bg-white/10"><LockKeyhole size={21} /></div>
+          <div className="grid h-12 w-12 place-items-center rounded-brand-md border border-white/15 bg-white/10"><FileText size={21} /></div>
           <blockquote className="mt-7 max-w-md text-[30px] font-bold leading-[1.18] tracking-[-0.025em]">
-            Know where every mandate stands before it reaches your account.
+            Preview a future statement-review experience.
           </blockquote>
           <p className="mt-5 max-w-md text-[13px] leading-6 text-slate-300">
-            Securely review recurring payments, price changes, and upcoming deductions.
+            Explore sample recurring payments, price changes, and upcoming deductions. No financial protection is active.
           </p>
         </div>
       </aside>
@@ -32,7 +32,7 @@ export function AuthLayout({ children, title, subtitle }) {
             <div className="grid h-9 w-9 place-items-center rounded-brand-sm bg-brand-primary text-white"><ShieldCheck size={20} /></div>
             <div>
               <div className="text-[15px] font-bold leading-4">MandateShield</div>
-              <div className="mt-0.5 text-[9px] font-bold tracking-[0.12em] text-brand-secondary">STATEMENT ANALYSIS</div>
+              <div className="mt-0.5 text-[9px] font-bold tracking-[0.12em] text-brand-secondary">SAMPLE DATA DEMO</div>
             </div>
           </Link>
           <h1 className="text-[28px] font-bold tracking-[-0.03em] text-brand-text">{title}</h1>

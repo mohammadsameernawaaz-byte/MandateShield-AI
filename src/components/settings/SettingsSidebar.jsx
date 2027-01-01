@@ -1,8 +1,6 @@
 import {
-  Bell,
   CircleHelp,
   Database,
-  LockKeyhole,
   LogOut,
   ReceiptText,
   ShieldCheck,
@@ -13,12 +11,9 @@ import { Link } from 'react-router-dom'
 
 const navigation = [
   { id: 'account', label: 'Account', icon: UserRound },
-  { id: 'security', label: 'Security', icon: LockKeyhole },
-  { id: 'notifications', label: 'Notifications', icon: Bell },
-  { id: 'protection-preferences', label: 'Protection Preferences', icon: ShieldCheck },
   { id: 'financial-data', label: 'Financial Data', icon: ReceiptText },
   { id: 'privacy-data', label: 'Privacy & Data', icon: Database },
-  { id: 'app-preferences', label: 'App Preferences', icon: SlidersHorizontal },
+  { id: 'app-preferences', label: 'Dashboard preferences', icon: SlidersHorizontal },
   { id: 'help-support', label: 'Help & Support', icon: CircleHelp },
 ]
 

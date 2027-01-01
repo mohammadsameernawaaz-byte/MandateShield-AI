@@ -71,7 +71,7 @@ function SubscriptionDetails({ subscription, usage, onUsageChange, onClose }) {
 
           <div>
             <div className="mb-2 flex items-center gap-1.5"><h3 className="text-[11px] font-bold">Do you use this subscription?</h3><CircleHelp size={13} className="text-brand-secondary" /></div>
-            <p className="mb-3 text-[10px] leading-5 text-brand-secondary">Your answer helps estimate potential savings. MandateShield will not cancel or change this payment.</p>
+            <p className="mb-3 text-[10px] leading-5 text-brand-secondary">Your answer updates this page’s sample estimate only. It is not saved, and no payment can be canceled or changed here.</p>
             <div className="grid grid-cols-3 gap-2">
               {['used', 'unused', 'unsure'].map((choice) => (
                 <button
@@ -151,7 +151,7 @@ function SubscriptionsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-background">
+    <div className="subscriptions-page min-h-screen bg-brand-background">
       <header className="border-b border-brand-border bg-white">
         <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/dashboard" className="flex items-center gap-2 text-[11px] font-semibold text-brand-secondary hover:text-brand-primary"><ArrowLeft size={15} /> Dashboard</Link>
@@ -159,7 +159,7 @@ function SubscriptionsPage() {
             <div className="grid h-8 w-8 place-items-center rounded-brand-sm bg-brand-primary text-white"><ShieldCheck size={17} /></div>
             <span className="text-[13px] font-bold text-brand-text">MandateShield</span>
           </div>
-          <Link to="/upload" className="text-[11px] font-bold text-brand-primary hover:underline">Upload statement</Link>
+          <Link to="/upcoming" className="text-[11px] font-bold text-brand-primary hover:underline">Upcoming payments</Link>
         </div>
       </header>
 
@@ -168,9 +168,9 @@ function SubscriptionsPage() {
           <div>
             <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400">Payment management</div>
             <h1 className="mt-1.5 text-[25px] font-bold tracking-[-0.03em] text-brand-text sm:text-[29px]">Subscriptions & recurring payments</h1>
-            <p className="mt-1.5 text-[12px] text-brand-secondary">Review charges detected from statement patterns and decide what you still use.</p>
+            <p className="mt-1.5 text-[12px] text-brand-secondary">Illustrative subscription records from the June 2026 sample; no live account or statement is connected.</p>
           </div>
-          <Link to="/upload" className="inline-flex h-9 items-center gap-2 rounded-brand-sm bg-brand-primary px-3.5 text-[11px] font-bold text-white hover:bg-[#1B3A61]"><CreditCard size={14} /> Analyse a statement</Link>
+          <Link to="/upload" className="inline-flex h-9 items-center gap-2 rounded-brand-sm bg-brand-primary px-3.5 text-[11px] font-bold text-white hover:bg-[#1B3A61]"><CreditCard size={14} /> Try upload demo</Link>
         </div>
 
         <section className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="Subscription summary">
@@ -187,7 +187,7 @@ function SubscriptionsPage() {
           <Card className="p-4">
             <div className="flex items-center justify-between text-[10px] font-semibold text-brand-secondary"><span>Recently detected</span><Clock3 size={15} className="text-emerald-700" /></div>
             <div className="mt-3 text-[24px] font-bold">{recentSubscriptions.length}</div>
-            <div className="mt-1 text-[9px] text-brand-secondary">Added to this review in June</div>
+            <div className="mt-1 text-[9px] text-brand-secondary">Historical sample · June 2026</div>
           </Card>
           <div className="rounded-brand-md border border-[#CDEADF] bg-[#F0FAF6] p-4">
             <div className="flex items-center justify-between text-[10px] font-semibold text-emerald-800"><span>Potential monthly savings</span><ArrowDownRight size={15} /></div>
@@ -267,7 +267,7 @@ function SubscriptionsPage() {
             <Card className="overflow-hidden">
               <div className="border-b border-brand-border px-4 py-4">
                 <div className="flex items-center gap-2"><div className="grid h-7 w-7 place-items-center rounded-brand-sm bg-emerald-50 text-emerald-700"><CalendarDays size={15} /></div><h2 className="text-[12px] font-bold">Recently detected</h2></div>
-                <p className="mt-1.5 text-[9px] text-brand-secondary">New recurring patterns identified in June</p>
+                <p className="mt-1.5 text-[9px] text-brand-secondary">Illustrative patterns from June 2026</p>
               </div>
               <div className="divide-y divide-[#F1F3F5] px-4">
                 {recentSubscriptions.map((subscription) => (

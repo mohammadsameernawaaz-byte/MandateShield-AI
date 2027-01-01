@@ -1,3 +1,5 @@
+import { dashboardSummary, priceIncreases, recentTransactions } from '../data/mockDashboard'
+
 export const MAX_STATEMENT_SIZE_BYTES = 10 * 1024 * 1024
 
 const allowedExtensions = ['pdf', 'csv']
@@ -20,30 +22,24 @@ export function validateStatementFile(file) {
   return ''
 }
 
-function wait(milliseconds) {
-  return new Promise((resolve) => window.setTimeout(resolve, milliseconds))
-}
-
-export async function mockUploadStatement(file, onProgress) {
+export function mockPreviewStatement(file) {
   if (!file) {
-    throw new Error('Choose a statement file before continuing.')
+    throw new Error('Choose a PDF or CSV file before continuing.')
   }
 
-  for (const progress of [18, 42, 69, 100]) {
-    await wait(240)
-    onProgress(progress)
+  const validationError = validateStatementFile(file)
+  if (validationError) {
+    throw new Error(validationError)
   }
-
-  await wait(650)
 
   return {
     source: 'mock',
     fileName: file.name,
     results: {
-      totalTransactions: 128,
-      recurringPayments: 7,
-      possiblePriceIncreases: 2,
-      upcomingDeductions: 5,
+      totalTransactions: recentTransactions.length,
+      recurringPayments: dashboardSummary.activeSubscriptions,
+      possiblePriceIncreases: priceIncreases.length,
+      upcomingDeductions: dashboardSummary.upcomingPayments,
     },
   }
 }

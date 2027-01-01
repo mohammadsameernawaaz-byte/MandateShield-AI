@@ -4,7 +4,6 @@ import {
   Eye,
   FileSpreadsheet,
   FileText,
-  LoaderCircle,
   Trash2,
   Upload,
   X,
@@ -14,7 +13,7 @@ import { MAX_STATEMENT_SIZE_BYTES } from '../../services/statementUpload'
 import { SettingsDialog } from './SettingsDialog'
 import { SettingsNotice } from './SettingsNotice'
 
-const allowedFormats = new Set(['pdf', 'csv', 'xlsx'])
+const allowedFormats = new Set(['pdf', 'csv'])
 
 function getFileFormat(fileName) {
   return fileName.split('.').pop()?.toUpperCase() || 'FILE'
@@ -22,7 +21,7 @@ function getFileFormat(fileName) {
 
 function validateFinancialStatement(file) {
   const extension = file.name.split('.').pop()?.toLowerCase()
-  if (!allowedFormats.has(extension)) return 'Choose a PDF, CSV, or XLSX statement.'
+  if (!allowedFormats.has(extension)) return 'Choose a PDF or CSV statement.'
   if (file.size === 0) return 'This file is empty. Choose a statement with data.'
   if (file.size > MAX_STATEMENT_SIZE_BYTES) {
     return `The file exceeds the 10 MB limit. Choose a smaller statement.`
@@ -41,12 +40,6 @@ function formatUploadDate(date) {
 function formatFileSize(bytes) {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.ceil(bytes / 1024))} KB`
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-}
-
-function escapeCsv(value) {
-  const text = String(value ?? '')
-  const safeText = /^[\s]*[=+\-@]/.test(text) ? `'${text}` : text
-  return `"${safeText.replaceAll('"', '""')}"`
 }
 
 function downloadFile(fileName, content, type) {
@@ -69,7 +62,7 @@ function StatementList({ statements, onDelete, onView }) {
         </div>
         <h3 className="mt-3 text-[11px] font-bold text-brand-text">No statements in this page session</h3>
         <p className="mx-auto mt-1 max-w-[360px] text-[10px] leading-5 text-brand-secondary">
-          Choose a PDF, CSV, or XLSX file to add its metadata to this demo list. No file contents are read or uploaded.
+          Choose a PDF or CSV file to add its metadata to this demo list. No file contents are read or uploaded.
         </p>
       </div>
     )
@@ -81,7 +74,7 @@ function StatementList({ statements, onDelete, onView }) {
         <thead className="bg-[#F8FAFC] text-[9px] font-semibold text-brand-secondary">
           <tr>
             <th scope="col" className="px-4 py-3">Statement</th>
-            <th scope="col" className="px-3 py-3">Upload date</th>
+            <th scope="col" className="px-3 py-3">Record date</th>
             <th scope="col" className="px-3 py-3">Format</th>
             <th scope="col" className="px-3 py-3">Status</th>
             <th scope="col" className="px-3 py-3">Transactions</th>
@@ -98,7 +91,7 @@ function StatementList({ statements, onDelete, onView }) {
               <td className="whitespace-nowrap px-3 py-3 text-[10px] text-brand-secondary">{formatUploadDate(statement.uploadedAt)}</td>
               <td className="px-3 py-3"><Badge variant="neutral">{statement.format}</Badge></td>
               <td className="px-3 py-3">
-                <Badge variant={statement.status === 'Sample ready' ? 'success' : 'neutral'}>{statement.status}</Badge>
+                <Badge variant="neutral">{statement.status}</Badge>
               </td>
               <td className="whitespace-nowrap px-3 py-3 text-[10px] text-brand-secondary">
                 {statement.transactionCount === null ? 'Not available' : `${statement.transactionCount} (sample)`}
@@ -160,7 +153,7 @@ function StatementDialog({ statement, onClose, onConfirmDelete }) {
       ) : (
         <>
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-brand-border pt-4 text-[10px]">
-            <div><dt className="text-brand-secondary">Upload date</dt><dd className="mt-1 font-semibold text-brand-text">{formatUploadDate(statement.uploadedAt)}</dd></div>
+            <div><dt className="text-brand-secondary">Record date</dt><dd className="mt-1 font-semibold text-brand-text">{formatUploadDate(statement.uploadedAt)}</dd></div>
             <div><dt className="text-brand-secondary">File format</dt><dd className="mt-1 font-semibold text-brand-text">{statement.format}</dd></div>
             <div><dt className="text-brand-secondary">Status</dt><dd className="mt-1 font-semibold text-brand-text">{statement.status}</dd></div>
             <div><dt className="text-brand-secondary">Transaction count</dt><dd className="mt-1 font-semibold text-brand-text">{statement.transactionCount === null ? 'Not available' : `${statement.transactionCount} (sample only)`}</dd></div>
@@ -179,8 +172,6 @@ function StatementDialog({ statement, onClose, onConfirmDelete }) {
 export function FinancialDataSettingsSection({ statements, setStatements }) {
   const inputRef = useRef(null)
   const [selectedFile, setSelectedFile] = useState(null)
-  const [uploading, setUploading] = useState(false)
-  const [progress, setProgress] = useState(0)
   const [notice, setNotice] = useState(null)
   const [dialog, setDialog] = useState(null)
   const [exportMessage, setExportMessage] = useState('')
@@ -201,16 +192,8 @@ export function FinancialDataSettingsSection({ statements, setStatements }) {
     setNotice({ type: 'info', text: 'File type and size passed local checks. The file contents have not been opened.' })
   }
 
-  const addStatement = async () => {
-    if (!selectedFile || uploading) return
-
-    setUploading(true)
-    setProgress(0)
-    setNotice({ type: 'info', text: 'Adding statement metadata to this page. No file data is being sent.' })
-    for (const nextProgress of [20, 45, 70, 100]) {
-      await new Promise((resolve) => window.setTimeout(resolve, 180))
-      setProgress(nextProgress)
-    }
+  const addStatement = () => {
+    if (!selectedFile) return
 
     const record = {
       id: `local-statement-${Date.now()}`,
@@ -223,10 +206,9 @@ export function FinancialDataSettingsSection({ statements, setStatements }) {
     }
     setStatements((current) => [record, ...current])
     setSelectedFile(null)
-    setUploading(false)
     setNotice({
       type: 'success',
-      text: 'Statement metadata added to this page session. The file was not uploaded to a server or analyzed.',
+      text: 'File metadata added to this page session. The file was not uploaded or analyzed.',
     })
     if (inputRef.current) inputRef.current.value = ''
   }
@@ -235,14 +217,6 @@ export function FinancialDataSettingsSection({ statements, setStatements }) {
     setStatements((current) => current.filter((statement) => statement.id !== id))
     setDialog(null)
     setNotice({ type: 'success', text: 'Statement record removed from this page session only.' })
-  }
-
-  const exportTransactionHistory = () => {
-    const csv = [
-      ['transaction_date', 'description', 'amount_inr', 'category'].map(escapeCsv).join(','),
-    ].join('\r\n')
-    downloadFile('mandateshield-transaction-history.csv', `${csv}\r\n`, 'text/csv;charset=utf-8')
-    setExportMessage('An empty CSV template was downloaded. No transaction history is available because statement contents are not analyzed in this demo.')
   }
 
   const downloadFinancialReport = () => {
@@ -280,13 +254,13 @@ export function FinancialDataSettingsSection({ statements, setStatements }) {
             <p className="mt-1 text-[10px] leading-5 text-brand-secondary">Manage statement file metadata and available exports.</p>
           </div>
         </div>
-        <Badge variant="neutral">Statement uploads · no bank connection</Badge>
+        <Badge variant="neutral">Local file metadata · no bank connection</Badge>
       </div>
 
       <div className="space-y-4 p-4 sm:p-5">
         <div className="rounded-brand-sm border border-[#DCE6EE] bg-[#F7FAFC] p-3.5">
           <p className="text-[10px] leading-5 text-brand-secondary">
-            Statements are selected from your device, not connected through live banking. All listed records are illustrative metadata; this demo does not read or send file contents to a server. Sample transaction counts are placeholders, not actual statement data.
+            Dates and transaction counts below are historical sample metadata. This demo does not read or send file contents to a server.
           </p>
         </div>
 
@@ -296,17 +270,13 @@ export function FinancialDataSettingsSection({ statements, setStatements }) {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-[11px] font-bold text-brand-text">Bank statements</h3>
+            <h3 className="text-[11px] font-bold text-brand-text">Statement file metadata</h3>
             <p className="mt-1 text-[9px] leading-4 text-brand-secondary">{statements.length} file record{statements.length === 1 ? '' : 's'} in this page session</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="secondary" size="sm" onClick={exportTransactionHistory}>
-              <Download size={13} aria-hidden="true" />
-              Export transaction history
-            </Button>
-            <Button type="button" size="sm" onClick={() => inputRef.current?.click()} disabled={uploading}>
+            <Button type="button" size="sm" onClick={() => inputRef.current?.click()}>
               <Upload size={13} aria-hidden="true" />
-              Upload new statement
+              Add local file metadata
             </Button>
           </div>
         </div>
@@ -314,10 +284,9 @@ export function FinancialDataSettingsSection({ statements, setStatements }) {
         <input
           ref={inputRef}
           type="file"
-          accept=".pdf,.csv,.xlsx,application/pdf,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-          aria-label="Choose a PDF, CSV, or XLSX statement"
+          accept=".pdf,.csv,application/pdf,text/csv"
+          aria-label="Choose a PDF or CSV statement"
           className="sr-only"
-          disabled={uploading}
           onChange={(event) => {
             selectFile(event.target.files?.[0])
             event.target.value = ''
@@ -331,26 +300,10 @@ export function FinancialDataSettingsSection({ statements, setStatements }) {
               <p className="truncate text-[10px] font-semibold text-brand-text">{selectedFile.name}</p>
               <p className="mt-1 text-[9px] text-brand-secondary">{getFileFormat(selectedFile.name)} · {formatFileSize(selectedFile.size)}</p>
             </div>
-            <Button type="button" size="sm" onClick={addStatement} disabled={uploading}>
-              {uploading ? 'Adding locally…' : 'Add record (demo)'}
-            </Button>
-            {!uploading && (
-              <button type="button" aria-label="Remove selected statement" onClick={() => setSelectedFile(null)} className="grid h-8 w-8 place-items-center rounded-brand-sm text-brand-secondary hover:bg-slate-100">
-                <X size={14} aria-hidden="true" />
-              </button>
-            )}
-          </div>
-        )}
-
-        {uploading && (
-          <div role="status" aria-live="polite" className="rounded-brand-sm border border-brand-border bg-white p-3.5">
-            <div className="flex items-center justify-between gap-3 text-[10px] font-semibold text-brand-secondary">
-              <span className="flex items-center gap-2 text-brand-text"><LoaderCircle size={14} className="animate-spin text-brand-primary" aria-hidden="true" />Adding local file metadata…</span>
-              <span>{progress}%</span>
-            </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
-              <div className="h-full rounded-full bg-brand-primary transition-all duration-200" style={{ width: `${progress}%` }} />
-            </div>
+            <Button type="button" size="sm" onClick={addStatement}>Add metadata</Button>
+            <button type="button" aria-label="Remove selected statement" onClick={() => setSelectedFile(null)} className="grid h-8 w-8 place-items-center rounded-brand-sm text-brand-secondary hover:bg-slate-100">
+              <X size={14} aria-hidden="true" />
+            </button>
           </div>
         )}
 
@@ -362,11 +315,7 @@ export function FinancialDataSettingsSection({ statements, setStatements }) {
           />
         </div>
 
-        <div className="grid gap-3 border-t border-brand-border pt-4 sm:grid-cols-2">
-          <div className="rounded-brand-sm border border-brand-border p-3.5">
-            <h3 className="text-[10px] font-bold text-brand-text">Transaction history</h3>
-            <p className="mt-1.5 text-[9px] leading-5 text-brand-secondary">No real transaction records are available to export. The CSV action downloads an empty template rather than inventing transaction details.</p>
-          </div>
+        <div className="border-t border-brand-border pt-4">
           <div className="rounded-brand-sm border border-brand-border p-3.5">
             <h3 className="text-[10px] font-bold text-brand-text">Financial data report</h3>
             <p className="mt-1.5 text-[9px] leading-5 text-brand-secondary">Download a local report containing statement metadata only. It does not include spending analysis or transaction data.</p>

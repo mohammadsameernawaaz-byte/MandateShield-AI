@@ -5,6 +5,7 @@ const LandingPage = lazy(() => import('../pages/LandingPage').then((module) => (
 const LoginPage = lazy(() => import('../pages/auth/LoginPage').then((module) => ({ default: module.LoginPage })))
 const RegisterPage = lazy(() => import('../pages/auth/RegisterPage').then((module) => ({ default: module.RegisterPage })))
 const DashboardPage = lazy(() => import('../pages/dashboard/DashboardPage').then((module) => ({ default: module.DashboardPage })))
+const TransactionsPage = lazy(() => import('../pages/transactions/TransactionsPage').then((module) => ({ default: module.TransactionsPage })))
 const UploadPage = lazy(() => import('../pages/upload/UploadPage').then((module) => ({ default: module.UploadPage })))
 const SubscriptionsPage = lazy(() => import('../pages/subscriptions/SubscriptionsPage').then((module) => ({ default: module.SubscriptionsPage })))
 const UpcomingPaymentsPage = lazy(() => import('../pages/upcoming/UpcomingPaymentsPage').then((module) => ({ default: module.UpcomingPaymentsPage })))
@@ -19,6 +20,7 @@ export function AppRoutes() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/transactions" element={<TransactionsPage />} />
         <Route path="/upload" element={<UploadPage />} />
         <Route path="/subscriptions" element={<SubscriptionsPage />} />
         <Route path="/upcoming" element={<UpcomingPaymentsPage />} />

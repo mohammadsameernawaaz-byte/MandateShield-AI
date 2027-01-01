@@ -69,12 +69,12 @@ function MonthlyCalendar({ month, payments, selectedDate, onSelectDate }) {
                 onClick={() => onSelectDate(active ? '' : isoDate)}
                 aria-label={`${dateLabel(isoDate, { day: 'numeric', month: 'long' })}${dayPayments.length ? `, ${dayPayments.length} expected payment${dayPayments.length > 1 ? 's' : ''}` : ''}`}
                 aria-pressed={active}
-                className={`mx-auto flex h-[52px] w-full max-w-[48px] flex-col items-center justify-start rounded-md pt-1.5 text-[10px] ${active ? 'bg-brand-primary text-white' : dayPayments.length ? 'bg-[#F3F7FA] text-brand-text hover:bg-[#E9F0F6]' : 'text-brand-secondary hover:bg-slate-50'}`}
+                className={`mx-auto flex h-[52px] w-full max-w-[48px] flex-col items-center justify-start rounded-md pt-1.5 text-[10px] ${active ? 'bg-brand-primary text-[#090908]' : dayPayments.length ? 'bg-[#F3F7FA] text-brand-text hover:bg-[#E9F0F6]' : 'text-brand-secondary hover:bg-slate-50'}`}
               >
                 <span className="font-semibold">{day}</span>
                 <span className="mt-1 flex h-2 items-center gap-0.5">
                   {dayPayments.slice(0, 3).map((payment) => (
-                    <span key={payment.id} className={`h-1 w-1 rounded-full ${active ? 'bg-white' : payment.scheduleType === 'confirmed' ? 'bg-[#10B981]' : 'bg-[#142D4E]'}`} />
+                    <span key={payment.id} className={`h-1 w-1 rounded-full ${active ? 'bg-[#090908]' : payment.scheduleType === 'confirmed' ? 'bg-[#10B981]' : 'bg-[#D7B56D]'}`} />
                   ))}
                 </span>
               </button>
@@ -127,7 +127,7 @@ function UpcomingPaymentsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-brand-background">
+    <div className="themed-page upcoming-page min-h-screen bg-brand-background">
       <header className="border-b border-brand-border bg-white">
         <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/dashboard" className="flex items-center gap-2 text-[11px] font-semibold text-brand-secondary hover:text-brand-primary"><ArrowLeft size={15} /> Dashboard</Link>
@@ -142,9 +142,9 @@ function UpcomingPaymentsPage() {
       <main className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400">Payment calendar</div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.13em] text-slate-400">Historical sample calendar</div>
             <h1 className="mt-1.5 text-[25px] font-bold tracking-[-0.03em] text-brand-text sm:text-[29px]">Upcoming payments</h1>
-            <p className="mt-1.5 text-[12px] text-brand-secondary">Expected recurring deductions, with predicted dates separated from confirmed schedules.</p>
+            <p className="mt-1.5 text-[12px] text-brand-secondary">Illustrative dates generated from mock records—not live or current payment reminders.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <label className="text-[10px] font-semibold text-brand-secondary">
@@ -164,7 +164,7 @@ function UpcomingPaymentsPage() {
         </div>
 
         <section className="mt-6 grid gap-3 md:grid-cols-[minmax(0,1.3fr)_minmax(0,.85fr)_minmax(0,.85fr)]">
-          <div className="rounded-brand-md bg-brand-primary p-5 text-white sm:p-6">
+          <div className="theme-summary-panel rounded-brand-md p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <div><div className="text-[10px] font-semibold text-slate-300">{selectedDate ? dateLabel(selectedDate) : monthLabel(month)}</div><h2 className="mt-2 text-[12px] font-semibold text-slate-200">Total expected deductions</h2></div>
               <CalendarDays size={18} className="text-[#9BB1CA]" />

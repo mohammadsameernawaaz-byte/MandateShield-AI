@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   CircleAlert,
   FileText,
-  LoaderCircle,
   RefreshCw,
   ShieldCheck,
   Trash2,
@@ -15,7 +14,7 @@ import {
 import { Badge, Button, Card } from '../../components/ui'
 import {
   MAX_STATEMENT_SIZE_BYTES,
-  mockUploadStatement,
+  mockPreviewStatement,
   validateStatementFile,
 } from '../../services/statementUpload'
 
@@ -27,10 +26,10 @@ const formatFileSize = (bytes) => {
 const formatLimit = () => `${MAX_STATEMENT_SIZE_BYTES / (1024 * 1024)} MB`
 
 const resultMetrics = [
-  { key: 'totalTransactions', label: 'Total transactions found', detail: 'Across the statement period', icon: FileText },
-  { key: 'recurringPayments', label: 'Recurring payments identified', detail: 'Potential subscriptions and mandates', icon: RefreshCw },
-  { key: 'possiblePriceIncreases', label: 'Possible price increases', detail: 'Charges that may have changed', icon: CircleAlert },
-  { key: 'upcomingDeductions', label: 'Upcoming deductions', detail: 'Expected based on recurring patterns', icon: CheckCircle2 },
+  { key: 'totalTransactions', label: 'Sample transaction rows', detail: 'Same five rows shown on the Transactions page', icon: FileText },
+  { key: 'recurringPayments', label: 'Sample recurring payments', detail: 'Not extracted from the selected file', icon: RefreshCw },
+  { key: 'possiblePriceIncreases', label: 'Sample price signals', detail: 'Illustrative examples only', icon: CircleAlert },
+  { key: 'upcomingDeductions', label: 'Sample scheduled deductions', detail: 'Not live payment reminders', icon: CheckCircle2 },
 ]
 
 export function UploadPage() {
@@ -38,24 +37,21 @@ export function UploadPage() {
   const [selectedFile, setSelectedFile] = useState(null)
   const [isDragging, setIsDragging] = useState(false)
   const [stage, setStage] = useState('idle')
-  const [progress, setProgress] = useState(0)
   const [error, setError] = useState('')
-  const [analysis, setAnalysis] = useState(null)
+  const [samplePreview, setSamplePreview] = useState(null)
 
   const clearFile = () => {
     setSelectedFile(null)
     setStage('idle')
-    setProgress(0)
     setError('')
-    setAnalysis(null)
+    setSamplePreview(null)
     if (inputRef.current) inputRef.current.value = ''
   }
 
   const selectFile = (file) => {
-    if (!file || stage === 'uploading' || stage === 'processing') return
+    if (!file) return
     setSelectedFile(file)
-    setProgress(0)
-    setAnalysis(null)
+    setSamplePreview(null)
     const validationError = validateStatementFile(file)
     setError(validationError)
     setStage(validationError ? 'error' : 'idle')
@@ -67,7 +63,7 @@ export function UploadPage() {
     selectFile(event.dataTransfer.files?.[0])
   }
 
-  const startUpload = async () => {
+  const showSampleResults = () => {
     if (!selectedFile) {
       setError('Choose a PDF or CSV statement to continue.')
       setStage('error')
@@ -82,27 +78,21 @@ export function UploadPage() {
     }
 
     setError('')
-    setAnalysis(null)
-    setProgress(0)
-    setStage('uploading')
-
+    setSamplePreview(null)
     try {
-      const response = await mockUploadStatement(selectedFile, setProgress)
-      setStage('processing')
-      await new Promise((resolve) => window.setTimeout(resolve, 750))
-      setAnalysis(response)
+      const preview = mockPreviewStatement(selectedFile)
+      setSamplePreview(preview)
       setStage('success')
-    } catch (uploadError) {
-      setError(uploadError instanceof Error ? uploadError.message : 'The statement could not be processed. Try again.')
+    } catch (previewError) {
+      setError(previewError instanceof Error ? previewError.message : 'The sample preview could not be prepared. Try again.')
       setStage('error')
     }
   }
 
-  const busy = stage === 'uploading' || stage === 'processing'
-  const canStart = Boolean(selectedFile) && !busy && !validateStatementFile(selectedFile)
+  const canStart = Boolean(selectedFile) && !validateStatementFile(selectedFile)
 
   return (
-    <div className="min-h-screen bg-brand-background">
+    <div className="themed-page upload-page min-h-screen bg-brand-background">
       <header className="border-b border-brand-border bg-white">
         <div className="mx-auto flex h-[68px] max-w-[1160px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/dashboard" className="flex items-center gap-2 text-[12px] font-semibold text-brand-secondary hover:text-brand-primary">
@@ -112,25 +102,25 @@ export function UploadPage() {
             <span className="grid h-8 w-8 place-items-center rounded-brand-sm bg-brand-primary text-white"><ShieldCheck size={17} /></span>
             <span>MandateShield</span>
           </Link>
-          <span className="w-[110px] text-right text-[10px] font-semibold text-brand-secondary">Statement analysis</span>
+          <span className="w-[110px] text-right text-[10px] font-semibold text-brand-secondary">Upload demo</span>
         </div>
       </header>
 
       <main className="mx-auto max-w-[940px] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <div className="mx-auto max-w-[720px] text-center">
-          <Badge variant="info">PDF and CSV statements</Badge>
+          <Badge variant="info">Demo · PDF and CSV</Badge>
           <h1 className="mt-4 text-[31px] font-bold leading-tight tracking-[-0.035em] text-brand-primary sm:text-[42px]">
-            Understand where your money goes.
+            Preview a statement-insight flow.
           </h1>
           <p className="mx-auto mt-4 max-w-[590px] text-[13px] leading-6 text-brand-secondary sm:text-[15px]">
-            Upload your bank statement to identify recurring payments and potential financial risks.
+            Choose a PDF or CSV to preview the interface. The demo does not read the file and will show fixed sample figures.
           </p>
         </div>
 
         <Card className="mx-auto mt-8 max-w-[760px] overflow-hidden">
           <div className="border-b border-brand-border px-5 py-4 sm:px-7">
-            <h2 className="text-[14px] font-bold">Upload a statement</h2>
-            <p className="mt-1 text-[11px] text-brand-secondary">Select a statement file saved on your device.</p>
+            <h2 className="text-[14px] font-bold">Select a local file</h2>
+            <p className="mt-1 text-[11px] text-brand-secondary">File contents stay in your browser and are not analyzed or sent to a service.</p>
           </div>
           <div className="p-5 sm:p-7">
             <div
@@ -146,7 +136,6 @@ export function UploadPage() {
                 ref={inputRef}
                 type="file"
                 accept=".pdf,.csv,application/pdf,text/csv"
-                disabled={busy}
                 className="sr-only"
                 aria-label="Select a PDF or CSV bank statement"
                 onChange={(event) => {
@@ -175,11 +164,9 @@ export function UploadPage() {
                   <div className="truncate text-[11px] font-bold text-brand-text">{selectedFile.name}</div>
                   <div className="mt-1 text-[10px] text-brand-secondary">{formatFileSize(selectedFile.size)}</div>
                 </div>
-                {!busy && (
-                  <button type="button" onClick={clearFile} className="grid h-8 w-8 shrink-0 place-items-center rounded-brand-sm text-brand-secondary hover:bg-slate-100" aria-label="Remove selected file">
-                    <Trash2 size={15} />
-                  </button>
-                )}
+                <button type="button" onClick={clearFile} className="grid h-8 w-8 shrink-0 place-items-center rounded-brand-sm text-brand-secondary hover:bg-slate-100" aria-label="Remove selected file">
+                  <Trash2 size={15} />
+                </button>
               </div>
             )}
 
@@ -190,48 +177,30 @@ export function UploadPage() {
               </div>
             )}
 
-            {busy && (
-              <div className="mt-5" role="status" aria-live="polite">
-                <div className="flex items-center justify-between text-[10px] font-semibold text-brand-secondary">
-                  <span className="flex items-center gap-2 text-brand-text">
-                    <LoaderCircle size={14} className="animate-spin text-brand-primary" />
-                    {stage === 'uploading' ? 'Uploading statement…' : 'Preparing your preview…'}
-                  </span>
-                  <span>{stage === 'uploading' ? `${progress}%` : 'Almost done'}</span>
-                </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className={`h-full rounded-full bg-brand-primary transition-all duration-300 ${stage === 'processing' ? 'w-full animate-pulse' : ''}`}
-                    style={stage === 'uploading' ? { width: `${progress}%` } : undefined}
-                  />
-                </div>
-              </div>
-            )}
-
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-[390px] text-[10px] leading-5 text-brand-secondary">
-                Demo processing only. File contents are not read or sent to a service.
+                Selecting a file only previews the flow. Results are illustrative sample data.
               </p>
               {stage !== 'success' && (
-                <Button onClick={startUpload} disabled={!canStart}>
-                  {busy ? 'Please wait…' : 'Analyse statement'}
+                <Button onClick={showSampleResults} disabled={!canStart}>
+                  Show sample results
                 </Button>
               )}
             </div>
           </div>
         </Card>
 
-        {stage === 'success' && analysis && (
+        {stage === 'success' && samplePreview && (
           <section className="mx-auto mt-6 max-w-[760px]" aria-live="polite">
             <div className="mb-3 flex items-start gap-3 rounded-brand-sm border border-emerald-200 bg-emerald-50 px-4 py-3">
               <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-emerald-700" />
               <div>
                 <h2 className="text-[12px] font-bold text-emerald-900">Demo preview is ready</h2>
                 <p className="mt-1 text-[10px] leading-5 text-emerald-800">
-                  These are illustrative sample figures, not findings from {analysis.fileName}. The file contents have not been analysed.
+                  These are illustrative sample figures, not findings from {samplePreview.fileName}. The file contents have not been analysed.
                 </p>
               </div>
-              <button onClick={() => { setStage('idle'); setAnalysis(null) }} className="ml-auto text-emerald-700" aria-label="Dismiss demo results"><X size={15} /></button>
+              <button onClick={() => { setStage('idle'); setSamplePreview(null) }} className="ml-auto text-emerald-700" aria-label="Dismiss demo results"><X size={15} /></button>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {resultMetrics.map(({ key, label, detail, icon: Icon }) => (
@@ -239,7 +208,7 @@ export function UploadPage() {
                   <div className="grid h-9 w-9 shrink-0 place-items-center rounded-brand-sm bg-[#EEF3F8] text-brand-primary"><Icon size={17} /></div>
                   <div>
                     <div className="text-[10px] font-semibold text-brand-secondary">{label}</div>
-                    <div className="mt-1 text-[23px] font-bold tracking-tight text-brand-text">{analysis.results[key]}</div>
+                    <div className="mt-1 text-[23px] font-bold tracking-tight text-brand-text">{samplePreview.results[key]}</div>
                     <div className="mt-1 text-[9px] text-brand-secondary">{detail}</div>
                   </div>
                 </Card>
@@ -250,7 +219,7 @@ export function UploadPage() {
 
         <div className="mx-auto mt-6 flex max-w-[760px] items-start gap-2 rounded-brand-sm border border-brand-border bg-white px-4 py-3 text-[10px] leading-5 text-brand-secondary">
           <ShieldCheck size={15} className="mt-0.5 shrink-0 text-brand-primary" />
-          <p>MandateShield does not connect to your bank. This demo keeps the selected file in your browser and does not upload it.</p>
+          <p>MandateShield does not connect to your bank. A selected file remains in your browser; the demo only validates its type and size.</p>
         </div>
 
         <div className="mt-8 flex justify-center">

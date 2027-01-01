@@ -1,13 +1,3 @@
-export const supportCategories = [
-  { value: 'general', label: 'General question' },
-  { value: 'account', label: 'Account access or profile' },
-  { value: 'statements', label: 'Statement files' },
-  { value: 'payments', label: 'Recurring payments or alerts' },
-  { value: 'privacy', label: 'Privacy and data' },
-  { value: 'technical', label: 'Technical problem' },
-  { value: 'feedback', label: 'Product feedback' },
-]
-
 export const helpFaqs = [
   {
     id: 'bank-connection',
@@ -17,7 +7,7 @@ export const helpFaqs = [
   {
     id: 'statement-formats',
     question: 'Which statement formats can I use?',
-    answer: 'The Financial Data settings demo accepts PDF, CSV, and XLSX file metadata. The separate statement-analysis demo currently accepts PDF and CSV. Neither flow reads statement contents or analyzes real transactions.',
+    answer: 'Both file-selection flows accept PDF and CSV only. They validate file type and size but do not read statement contents or analyze real transactions.',
   },
   {
     id: 'statement-privacy',
@@ -27,7 +17,7 @@ export const helpFaqs = [
   {
     id: 'alerts',
     question: 'Are risk and payment alerts live?',
-    answer: 'No. Dashboard, risk, and upcoming-payment information is mock data. Alert preferences are local settings only; they do not monitor a live account, block payments, or cancel mandates.',
+    answer: 'No. Dashboard, risk, and upcoming-payment information is historical mock data. The demo does not monitor a live account, deliver notifications, block payments, or cancel mandates.',
   },
   {
     id: 'price-changes',
@@ -37,16 +27,11 @@ export const helpFaqs = [
   {
     id: 'data-export',
     question: 'Can I request or download all of my account data?',
-    answer: 'The current demo can prepare a local summary of available profile and preference values. A complete account export or server-side request is not available until backend support is connected.',
+    answer: 'The current demo can download a local summary of available profile fields, dashboard range, and statement metadata. A complete account export is not available without a backend.',
   },
   {
     id: 'support-request',
     question: 'Will a support request reach the MandateShield team?',
-    answer: 'Not yet. The form validates your message and shows a demo confirmation in this browser. It does not send an email, create a support ticket, or transmit your information.',
-  },
-  {
-    id: 'language-currency',
-    question: 'Do language and currency preferences change every screen?',
-    answer: 'Those preferences are saved locally. Translation, currency conversion, and consistent date/time formatting are not connected across the existing screens yet.',
+    answer: 'No support inbox or contact action is connected in this prototype.',
   },
 ]

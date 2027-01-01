@@ -16,7 +16,7 @@ export function SettingsLayout({ activeSection, children, initials, onLogout, on
   }
 
   return (
-    <div className="min-h-screen bg-brand-background">
+    <div className="settings-page min-h-screen bg-brand-background">
       {menuOpen && (
         <button
           type="button"
